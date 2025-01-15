@@ -155,3 +155,8 @@ routes
 
 ![{E05C6DF3-4DF5-4187-8049-64E0C4FC4CCE}](https://github.com/user-attachments/assets/da8d52bb-2469-4ff9-aa9e-53e096beb95b)
 
+`systemctl restart NetworkManager`
+
+netplan define a route for ethernet
+
+change gateway to wan
