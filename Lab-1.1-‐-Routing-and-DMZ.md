@@ -138,7 +138,7 @@ edit connection, manual ip config
 
 `sudo systemctl start httpd`
 
-# Configuring firewall on web01
+# Configuring firewall on web01 https://gist.github.com/cruepprich/821e60852bee6acb630fe0dbda64653e
 
 ![{B9640289-9737-44C5-8250-30A9683F1C36}](https://github.com/user-attachments/assets/6eb81376-7e1f-47f1-9c2a-656e2ee0d0f7)
 
