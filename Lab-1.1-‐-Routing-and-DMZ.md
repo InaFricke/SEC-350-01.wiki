@@ -117,7 +117,41 @@ edit connection, manual ip config
 
 ![{1097E78B-E432-4C34-83BE-6FCB3622C0E1}](https://github.com/user-attachments/assets/c2c9b373-4f62-4e64-bdca-3d2945eec563)
 
+`passwd` (changing the password)
+
+`sudo adduser ina` (create new user)
+
+`sudo usermod -aG wheel ina`
+
+`su ina`
+
+### Deliverable 5
+
+![{DF29962B-1DD7-49F9-8A3A-48C4F51AED48}](https://github.com/user-attachments/assets/e6725556-ff77-443f-8919-30b39226e195)
 
 
+# Configuring httpd on web01
 
+`sudo yum install httpd`
+
+`sudo systemctl enable httpd`
+
+`sudo systemctl start httpd`
+
+# Configuring firewall on web01
+
+![{B9640289-9737-44C5-8250-30A9683F1C36}](https://github.com/user-attachments/assets/6eb81376-7e1f-47f1-9c2a-656e2ee0d0f7)
+
+# Testing httpd on web01 from rw01
+
+edit connections
+![{582D9C2C-FD70-41C8-9FED-34FEB8942E64}](https://github.com/user-attachments/assets/13f0920a-1a49-4210-b2a2-4c4af0ca1957)
+
+switched netmask to 24
+
+![{12C4E4B4-98AC-4CAD-80A0-C2B66844F54E}](https://github.com/user-attachments/assets/8b93ee92-e284-45f9-a37d-7e34f5d0ba12)
+
+routes
+
+![{E05C6DF3-4DF5-4187-8049-64E0C4FC4CCE}](https://github.com/user-attachments/assets/da8d52bb-2469-4ff9-aa9e-53e096beb95b)
 
