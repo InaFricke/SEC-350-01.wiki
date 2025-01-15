@@ -3,3 +3,121 @@
 [IP's](https://docs.google.com/spreadsheets/d/1QfUMFhFyiDqfvJU24Fav5s71LYY_LKGA/edit?gid=2000835468#gid=2000835468)
 
 [Passwords](https://docs.google.com/document/d/1wjmwMDLJtMoMqJArgHfmQad8MMVdXeqb0SIperU1IbA/edit?tab=t.0#heading=h.m87nwp9nkyur)
+
+# Configuring rw01
+
+`passwd` (changing the password)
+
+`sudo adduser ina` (create new user)
+
+`sudo usermod -aG sudo ina`
+
+`su ina`
+
+`sudo hostnamectl set-hostname rw01-ina`
+
+`nmtui`
+
+edit connection
+switch from automatic to manual for IP config
+
+![{DFF34C83-4595-44A0-8FA6-3099E8731F80}](https://github.com/user-attachments/assets/1ff361e6-def0-4ade-9c4a-67cf796f260e)
+
+activate a connection and close
+
+![{566E2154-9120-4189-8543-C1F32E4C239C}](https://github.com/user-attachments/assets/abafc3a9-c97a-4c82-a69d-5b710da7bbf9)
+
+`ip a`
+
+
+### Deliverable 1
+
+![{3D72A260-E698-4A11-A863-881796632F62}](https://github.com/user-attachments/assets/4e6439b6-2a68-43b0-be93-fa80f9dad7bf)
+
+# configure FW01
+
+add and edit vm Hardware Network addapters
+
+![{E0299857-C52C-4DD6-A142-929D5F2D52E3}](https://github.com/user-attachments/assets/6f74e3a8-b412-4610-8785-fc8b6f0e6ebe)
+
+`configure `
+`set system host-name fw1-ina`
+`commit`
+`save`
+`exit`
+
+`configure `
+`set interfaces ethernet eth2 description ina-LAN`
+`commit`
+`save`
+`exit`
+
+![{2B23DD4C-5E89-4C00-A864-344BB0203E26}](https://github.com/user-attachments/assets/b924d19f-5042-439e-a27e-c19cc5e0e243)
+
+`show interfaces` (good for checking work)
+
+
+![{1F129378-33A3-4360-86CC-C44F61BD2C13}](https://github.com/user-attachments/assets/9fab2d78-d043-4d18-9fd8-57230f17b676)
+
+![{27F81DF1-5A88-4155-9060-336A6EB89103}](https://github.com/user-attachments/assets/b11f08e1-919a-49e3-a192-80b21d66e077)
+
+### Gateway and DNS on FW1-ina
+
+![{4CCF0F91-4C2D-45B3-B0AB-6F3B8CCBD61D}](https://github.com/user-attachments/assets/a5c1c547-c35f-48c6-9e95-85957a09994a)
+
+### Deliverable 2
+
+ping google
+
+![{8F6F3C04-E596-4881-BD81-5FA41E4C9611}](https://github.com/user-attachments/assets/0811095b-17a6-43e9-a488-9b41e5c1d6f9)
+
+# Configuring web01
+
+change network addapter to the DMZ
+
+`useradd ina`
+
+`usermod -aG wheel ina`
+
+![{BADF3DB8-302B-4E37-918E-5E7058F5E2E1}](https://github.com/user-attachments/assets/b726bd4d-c896-4959-9c54-92f33183a968)
+
+`passwd root` (to change passwords for root and Ina)
+
+`nmtui`
+
+![{B0BE77AB-03B0-49E7-9AF9-68A28F5386C6}](https://github.com/user-attachments/assets/9ca193f2-bb84-4954-9b9c-769d93d03925)
+
+# Configuring fw01 for NAT and DNS Forwarding on fw01
+
+![{A2DEEB2D-E0B4-4EE6-B031-4A850C4E1C90}](https://github.com/user-attachments/assets/56dbc8c8-b0ea-41b4-813f-28db2f4b4ddb)
+
+### Deliverable 3
+
+![{1BB810BC-E4F4-440F-8FD2-8D9EA112E133}](https://github.com/user-attachments/assets/df152493-f5c3-4cc5-99bb-7d09755357bc)
+
+# Configuring fw01 for DNS forwarding
+
+![{543A171A-EA3F-43F5-8F04-741473F0ECDD}](https://github.com/user-attachments/assets/de664240-9d09-4cfb-8f49-820e899a20ab)
+
+### Deliverable 4
+
+successful ping to google.com from web01, and make sure your hostname is correct as well
+
+![{B56217F1-F0E5-498C-B82B-2368940E4E28}](https://github.com/user-attachments/assets/384af6f9-6a7a-46f2-b83d-57c0e603cd0a)
+
+# Configuring log01
+
+switch from WAN to DMZ before turning on
+
+`nmtui`
+
+change hostname to log01-ina
+
+edit connection, manual ip config
+
+![{1097E78B-E432-4C34-83BE-6FCB3622C0E1}](https://github.com/user-attachments/assets/c2c9b373-4f62-4e64-bdca-3d2945eec563)
+
+
+
+
+
