@@ -199,6 +199,8 @@ Open terminal on rw01 create a static route
 
 `systemctl restart rsyslog`
 
+#### Trouble shooting (DO ON LOG and WEB)
+
 verify tcp udp http https on log web and firewall then reboot
 
 `sudo firewall-cmd --zone=public --list-ports`
@@ -213,6 +215,15 @@ none showed up. add tcp
 `systemctl restart firewalld`
 
 `systemctl status firewalld`
+
+
+### rw01->SSH->web01->SSH->log01
+
+From rw01, use a SSH session to login to web01, from that SSH session login to log01.
+Deliverable 8:  Provide a screenshot that shows this layered ssh session.  It should look similar to this:
+
+![{75002FF2-1469-4376-8E03-16770DBB43CA}](https://github.com/user-attachments/assets/13bc66c7-fd79-4338-9a6c-519d6c1f0ee4)
+
 
 
 
