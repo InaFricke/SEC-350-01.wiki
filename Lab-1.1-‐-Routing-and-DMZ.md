@@ -199,7 +199,7 @@ Open terminal on rw01 create a static route
 
 `systemctl restart rsyslog`
 
-#### Trouble shooting (DO ON LOG and WEB)
+#### Trouble shooting (DO ON LOG and WEB) (run log do not stop it and then send the message)
 
 verify tcp udp http https on log web and firewall then reboot
 
@@ -209,6 +209,7 @@ none showed up. add tcp
 
 `sudo firewall-cmd --zone=public --add-port=443/tcp --permanent`
 `sudo firewall-cmd --zone=public --add-port=80/tcp --permanent`
+`sudo firewall-cmd --zone=public --add-port=514/udp --permanent`
 
 ![{570F5F2E-D56A-4D4A-93AF-CE97AE44F64E}](https://github.com/user-attachments/assets/8b515dbf-bd9e-403f-8b71-64dbe0b468a8)
 
@@ -216,6 +217,14 @@ none showed up. add tcp
 
 `systemctl status firewalld`
 (added port 433 should be 443)
+
+on firewall 
+![{923BB071-BC0E-4954-909B-A35F86A15473}](https://github.com/user-attachments/assets/ddf085dd-f18b-46e0-8366-fe1799c727e8)
+
+### Deliverable 7:  Take a screenshot that shows the test message arriving in log01’s /var/log/messages file from web01.  It should look like the last line:
+
+![{9E917ADA-8D25-4BF6-8E9C-68056943DE08}](https://github.com/user-attachments/assets/63691fd7-b3d3-4e67-aa05-f52854fce987)
+
 
 ### rw01->SSH->web01->SSH->log01
 
@@ -225,6 +234,9 @@ Deliverable 8:  Provide a screenshot that shows this layered ssh session.  It sh
 ![{75002FF2-1469-4376-8E03-16770DBB43CA}](https://github.com/user-attachments/assets/13bc66c7-fd79-4338-9a6c-519d6c1f0ee4)
 
 
+# NOTES
+
+https://www.youtube.com/watch?v=JxH-qxOjzS0
 
 
 
