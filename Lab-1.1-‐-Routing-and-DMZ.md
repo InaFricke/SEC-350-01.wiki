@@ -159,4 +159,61 @@ routes
 
 netplan define a route for ethernet
 
-change gateway to wan
+Open terminal on rw01 create a static route
+
+`sudo ip route add 172.16.50.0/29 via 10.0.17.133`
+
+![{26EE9B6C-F103-4AB2-9121-423A969BA85B}](https://github.com/user-attachments/assets/8f8bb114-3bb8-4bcc-8ada-9e97af332af3)
+
+### Deliverable 6:  Submit a screenshot showing rw01 successfully browsing the test page on your httpd server.
+
+![{C16B481F-23A7-4384-9E30-4E3A26CA92B2}](https://github.com/user-attachments/assets/583496da-3257-4630-a405-6c4ee0850b00)
+
+### Configuring rsyslog services on log01
+
+`systemctl status rsyslog` check that it is up and running
+
+`sudo firewall-cmd --list-all`
+
+![{32C4A3B9-F24D-424A-9B8B-04D14635113E}](https://github.com/user-attachments/assets/de4c624c-0ff6-4d84-bf8d-9f66d5e63c53)
+
+`nano /etc/rsyslog.conf` ctr X (yes save)
+
+![{D70B8094-A7D3-4E0C-9D6A-B092AAEBE7ED}](https://github.com/user-attachments/assets/0d7d1b1a-0aed-4c45-ab66-b28b92acf3da)
+
+`systemctl restart rsyslog`
+
+![{DADB9BFD-1468-4543-BE67-03E428029DF4}](https://github.com/user-attachments/assets/0470f3fe-05a9-48fb-8076-8a14a8fe4054)
+
+### Configuring rsyslog client on web01
+
+`systemctl status rsyslog`
+
+`sudo yum install rsyslog`
+
+`sudo nano /etc/rsyslog.d/sec350.conf`
+
+![{BC623CDF-4800-4421-B798-A7FA7E563F76}](https://github.com/user-attachments/assets/6400066e-ad23-4168-8f0f-46f260195558)
+
+`ctrl X` `y`
+
+`systemctl restart rsyslog`
+
+verify tcp udp http https on log web and firewall then reboot
+
+`sudo firewall-cmd --zone=public --list-ports`
+
+none showed up. add tcp
+
+`sudo firewall-cmd --zone=public --add-port=443/tcp --permanent`
+`sudo firewall-cmd --zone=public --add-port=80/tcp --permanent`
+
+![{570F5F2E-D56A-4D4A-93AF-CE97AE44F64E}](https://github.com/user-attachments/assets/8b515dbf-bd9e-403f-8b71-64dbe0b468a8)
+
+`systemctl restart firewalld`
+
+`systemctl status firewalld`
+
+
+
+
