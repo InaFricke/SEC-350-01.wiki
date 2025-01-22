@@ -215,7 +215,7 @@ none showed up. add tcp
 `systemctl restart firewalld`
 
 `systemctl status firewalld`
-
+(added port 433 should be 443)
 
 ### rw01->SSH->web01->SSH->log01
 
