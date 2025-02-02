@@ -55,4 +55,6 @@ check connectivity with google
 
 ![image](https://github.com/user-attachments/assets/398b2a61-8c32-4534-b526-e6f3be0ab65a)
 
+### Change default PW on Vyso
 
+![image](https://github.com/user-attachments/assets/8ae2403b-d8be-4555-bbe1-f50f15ad0dde)
