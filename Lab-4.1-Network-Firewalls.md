@@ -21,3 +21,17 @@ set zone-policy zone WAN interface eth0
 set zone-policy zone DMZ interface eth1
 set zone-policy zone LAN interface eth2
 ```
+
+# Creating default drop and log rules across fw01
+
+### Step 1: WAN and DMZ firewalls
+
+we have created firewalls for WAN to DMZ and DMZ to WAN, we are going to lock them down with a default drop directive, and we will log violations of the firewall rules.  We have also assigned firewalls to the respective direction of communication between zones.
+
+```sh
+#Firewalls for WAN and DMZ
+
+
+
+```
+
