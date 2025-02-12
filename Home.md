@@ -7,6 +7,6 @@
 
 [[3.1 Segmentation 1 ]]
 
-[[3.2 - Wazuh]]
+[[3.2 ‐ Wazuh]]
 
 [[Lab 4.1 Network Firewalls]]
