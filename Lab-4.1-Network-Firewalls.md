@@ -47,4 +47,16 @@ set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
 ```
 rw01 should not be able to ping web01
 
+#### Deliverable 1
+
+This screenshot indicates
+* That the default drop rule for WAN-TO-DMZ via eth0 was invoked. 
+* The source ip is rw01
+* The destination ip is web01
+* The protocol was ICMP
+
+![{30E639AE-9EED-4B3B-8D99-79ED5DD244C5}](https://github.com/user-attachments/assets/2f699ffd-9f03-48cf-83cd-e05c4931b4e1)
+
+### Step 2: Allow http inbound
+
 
