@@ -59,4 +59,14 @@ This screenshot indicates
 
 ### Step 2: Allow http inbound
 
+updated DMZ-to-WAN firewall rule that will allow connections that were let in the door, back out again
+
+```sh
+set firewall name WAN-to-DMZ rule 10 action 'accept'  
+set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.3'  
+set firewall name WAN-to-DMZ rule 10 destination port 80  
+set firewall name WAN-to-DMZ rule 10 protocol tcp    
+```
+
+
 
