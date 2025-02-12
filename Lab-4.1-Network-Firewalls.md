@@ -41,7 +41,10 @@ we have created firewalls for WAN to DMZ and DMZ to WAN, we are going to lock th
 
 #Assigning Firewalls to Zones
 
-
+set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
+set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
 
 ```
+rw01 should not be able to ping web01
+
 
