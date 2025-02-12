@@ -31,6 +31,16 @@ we have created firewalls for WAN to DMZ and DMZ to WAN, we are going to lock th
 ```sh
 #Firewalls for WAN and DMZ
 
+ set firewall name WAN-to-DMZ default-action drop
+
+ set firewall name DMZ-to-WAN default-action drop
+
+ set firewall name WAN-to-DMZ enable-default-log
+
+ set firewall name DMZ-to-WAN enable-default-log
+
+#Assigning Firewalls to Zones
+
 
 
 ```
