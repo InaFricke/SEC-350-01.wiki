@@ -65,8 +65,32 @@ updated DMZ-to-WAN firewall rule that will allow connections that were let in th
 set firewall name WAN-to-DMZ rule 10 action 'accept'  
 set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.3'  
 set firewall name WAN-to-DMZ rule 10 destination port 80  
-set firewall name WAN-to-DMZ rule 10 protocol tcp    
+set firewall name WAN-to-DMZ rule 10 protocol tcp
+set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"   
+show firewall name WAN-to-DMZ
 ```
+![{77FEADF8-C91F-4DDB-B827-BEB3E878F88B}](https://github.com/user-attachments/assets/714ac4db-981e-4722-9ca5-0ff10f3fe01b)
+
+Try to connect via http, the connection should still fail or RW01
+
+![{0267D343-C134-4E9D-88C2-4F98FF31DEA4}](https://github.com/user-attachments/assets/4e523598-63e4-4c23-a520-2ce51cded8cb)
+
+
+### Step 3: Allowing established connections back out again.
+
+We will reserve rule 1 for two conditions.  The first is to allow established connections back out again, the second would be to have an open rule where all connections are allowed.  Typically this would be the only rule in such a firewall.
+
+updated DMZ-to-WAN firewall rule that will allow connections that were let in the door, back out again.
+
+```sh
+set firewall name DMZ-to-WAN rule 1 action accept
+set firewall name DMZ-to-WAN rule 1 state establish 'enable'
+```
+Deliverable 2:  
+
+![{60FD9C8A-7F91-4692-8CA4-5D733D8C6882}](https://github.com/user-attachments/assets/dcfbb42a-cc16-4d4d-93b9-5fb272905c5c)
+
+### Step 4: DMZ and LAN Traffic Firewalls
 
 
 
