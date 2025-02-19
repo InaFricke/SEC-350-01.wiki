@@ -92,5 +92,50 @@ Deliverable 2:
 
 ### Step 4: DMZ and LAN Traffic Firewalls
 
+We are going to continue our firewalling by creating default firewalls for LAN and DMZ and link them to zone policies. 
+
+```sh
+set firewall name LAN-to-DMZ default-action drop
+
+set firewall name DMZ-to-LAN default-action drop
+
+set firewall name LAN-to-DMZ enable-default-log
+
+set firewall name DMZ-to-LAN enable-default-log
+
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+
+```
+![{BAB12D8C-465F-4235-A242-CF3324BE27D0}](https://github.com/user-attachments/assets/f1bc9e9f-f006-4c96-86dc-ce64fcecaadc)
+
+### Step 5: Wassup with Wazuh?
+
+Right now we have firewalls whose only rules are to drop everything (except port 80 to web01 from the WAN).  We are now going to use debugging techniques shown earlier to find out why our wazuh traffic doesn’t work between DMZ and LAN (actually MGMT, but fw01 does not know about the MGMT network, just the LAN).
+
+The Wazuh server expects clients to connect to it via tcp/1514 and tcp/1515, this is a good connection to start with.  We will examine or logs to see if there are any drop messages for these ports.
+
+
+Deliverable 3 (Does it matter if I am not getting 1515 for DPT?)
+![{AD03D8E4-A210-45FB-A67A-6FCC351FDD56}](https://github.com/user-attachments/assets/915d6184-eca7-4588-b851-a6c81ee55073)
+
+The following firewall rule allows 1514,1515 TCP through the DMZ-to-LAN firewall
+
+```sh
+set firewall name DMZ-to-LAN rule 10 action accept
+set firewall name DMZ-to-LAN rule 10 destination address 172.26.200.10
+set firewall name DMZ-to-LAN rule 10 destination port 1514,1515
+set firewall name DMZ-to-LAN rule 10 protocol tcp
+set firewall name LAN-to-DMZ rule 1 action accept
+set firewall name LAN-to-DMZ rule 1 establish enable
+
+```
+ERROR from `set firewall name LAN-to-DMZ rule 1 establish enable`
+
+![{58B1FFDE-E352-4089-BF5C-E77064EC5BA3}](https://github.com/user-attachments/assets/7e38c8cd-8c17-4ced-989e-68c4d6bd151f)
+
+### 
+
 
 
