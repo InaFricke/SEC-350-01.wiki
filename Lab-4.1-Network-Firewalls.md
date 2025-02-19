@@ -120,6 +120,8 @@ The Wazuh server expects clients to connect to it via tcp/1514 and tcp/1515, thi
 Deliverable 3 (Does it matter if I am not getting 1515 for DPT?)
 ![{AD03D8E4-A210-45FB-A67A-6FCC351FDD56}](https://github.com/user-attachments/assets/915d6184-eca7-4588-b851-a6c81ee55073)
 
+### Step 6: Allow Wazuh agent communications
+
 The following firewall rule allows 1514,1515 TCP through the DMZ-to-LAN firewall
 
 ```sh
@@ -131,11 +133,23 @@ set firewall name LAN-to-DMZ rule 1 action accept
 set firewall name LAN-to-DMZ rule 1 establish enable
 
 ```
-ERROR from `set firewall name LAN-to-DMZ rule 1 establish enable`
+# ERROR from `set firewall name LAN-to-DMZ rule 1 establish enable`
 
 ![{58B1FFDE-E352-4089-BF5C-E77064EC5BA3}](https://github.com/user-attachments/assets/7e38c8cd-8c17-4ced-989e-68c4d6bd151f)
 
-### 
+![{0BE745B5-697D-4BC3-932D-1EB82FF79F88}](https://github.com/user-attachments/assets/9def84ad-da79-4e91-baf8-9bc4bcc045b0)
+
+`set firewall name DMZ-to-LAN rule 1 action accept`
+
+Step 7: Allowing established wazuh traffic back (NOT WORKING)
+
+Deliverable 4
+
+![{9C5D02B5-7F9F-428A-AC17-F985EEEDADCC}](https://github.com/user-attachments/assets/6fb92964-9b41-42d8-8425-c4ece3d5186c)
+
+### Step 8: Configure LAN-TO-WAN Firewall
+
+
 
 
 
