@@ -127,7 +127,7 @@ The following firewall rule allows 1514,1515 TCP through the DMZ-to-LAN firewall
 ```sh
 set firewall name DMZ-to-LAN rule 10 action accept
 set firewall name DMZ-to-LAN rule 10 source address 172.16.50.3
-set firewall name DMZ-to-LAN rule 10 destination address 172.26.200.10
+set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
 set firewall name DMZ-to-LAN rule 10 destination port 1514,1515
 set firewall name DMZ-to-LAN rule 10 protocol tcp
 set firewall name LAN-to-DMZ rule 1 action accept
