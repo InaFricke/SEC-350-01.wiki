@@ -281,7 +281,7 @@ sudo reboot
 3. ping outside will fail because you didn't explicitly allow MGMT to go anywhere but LAN and DMZ.
 
 
-
+Figure out the best way to export firewall rules
 
 
 
