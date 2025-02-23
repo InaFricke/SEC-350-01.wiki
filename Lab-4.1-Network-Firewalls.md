@@ -150,6 +150,14 @@ Deliverable 4
 
 ### Step 8: Configure LAN-TO-WAN Firewall
 
+LAN to WAN
+
+```sh
+
+```
+
+WAN to LAN
+
 
 
 
