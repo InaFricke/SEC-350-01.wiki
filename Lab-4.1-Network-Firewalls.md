@@ -153,10 +153,26 @@ Deliverable 4
 LAN to WAN
 
 ```sh
-
+set firewall name LAN-to-WAN default-action drop
+set firewall name LAN-to-WAN enable-default-log
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+set firewall name LAN-to-WAN rule 1 action accept
+commit
+save
 ```
 
 WAN to LAN
+
+```sh
+set firewall name WAN-to-LAN default-action drop
+set firewall name WAN-to-LAN enable-default-log
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+set firewall name WAN-to-LAN rule 1 action accept
+set firewall name WAN-to-LAN rule 1 state established enable
+commit
+save
+
+```
 
 
 
