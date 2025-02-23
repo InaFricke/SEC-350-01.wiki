@@ -150,6 +150,12 @@ Deliverable 4
 
 ### Step 8: Configure LAN-TO-WAN Firewall
 
+Create a default LAN to WAN firewall and associate it with the appropriate zone policy.  This firewall will have only one rule allowing LAN clients to initiate WAN connections.
+
+The completed LAN-TO-WAN firewall looks like:
+
+![image](https://github.com/user-attachments/assets/16f0e847-a39b-4d15-97a0-cc58febf3fd6)
+
 LAN to WAN
 
 ```sh
@@ -161,18 +167,123 @@ commit
 save
 ```
 
-WAN to LAN
+
+### Step 9: Configure WAN to LAN Firewall
+
+
+Create the WAN-TO-LAN firewall, link it to the appropriate zones and allow established connections back from WAN to LAN
+
+![image](https://github.com/user-attachments/assets/4cceea80-cac2-4f53-b779-8c6b712ff9a4)
+
 
 ```sh
 set firewall name WAN-to-LAN default-action drop
 set firewall name WAN-to-LAN enable-default-log
 set zone-policy zone LAN from WAN firewall name WAN-to-LAN
-set firewall name WAN-to-LAN rule 1 action accept
-set firewall name WAN-to-LAN rule 1 state established enable
+set firewall name WAN-to-LAN rule 10 action accept
+set firewall name WAN-to-LAN rule 10 state established enable
 commit
 save
-
 ```
+Do I need `set firewall name WAN-to-LAN rule 10 state related enable`?
+
+check if wks01 can reach google.com
+
+### Step 10: Configure LAN to DMZ Firewall
+
+As communication between LAN and DMZ is currently broken, we need to create a firewall, assign to the appropriate zone policy and adjust it to only allow the traffic we want to go through.  We want wks01 to be able to browse to web01 and we want mgmt01 to ssh into anything on the DMZ.
+
+With that in mind, create firewall rules on LAN-TO-DMZ that allows 
+80/tcp from LAN to web01.
+22/tcp from mgmt01 to the DMZ
+
+```sh
+set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 10 source address 172.16.150.0/24
+set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name LAN-to-DMZ rule 10 destination port 80,443
+set firewall name LAN-to-DMZ rule 20 action accept
+set firewall name LAN-to-DMZ rule 20 source address 172.16.150.10
+set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.0/29
+set firewall name LAN-to-DMZ rule 20 destination port 22
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+commit
+save
+set firewall name DMZ-to-LAN rule 1 action accept
+set firewall name DMZ-to-LAN rule 1 state establish enable
+set firewall name DMZ-to-LAN rule 1 state related enable
+save
+```
+
+## Task 2: Configuring fw-mgmt
+
+### Create LAN and MGMT zones on fw-mgmt
+
+Create both zones and assign the correct interfaces and firewalls.
+
+`set zone-policy zone LAN interface eth0`
+`set zone-policy zone MGMT interface eth1`
+
+This step assigns network interfaces to specific zones, allowing proper segregation of traffic between the LAN and MGMT networks.
+
+#### LAN-to-MGMT
+Create a LAN-to-MGMT firewall that:
+Allows 1514,1515/tcp from LAN to wazuh
+Allows 443/tcp from mgmt01 on LAN to wazuh
+Allows 22/tcp from mgmt01 on LAN to wazuh
+Allows established traffic back through the related firewall
+
+```sh
+set firewall name LAN-to-MGMT default-action drop
+set firewall name LAN-to-MGMT enable-default-log
+set firewall name LAN-to-MGMT rule 1 action accept
+set firewall name LAN-to-MGMT rule 1 state established enable
+set firewall name LAN-to-MGMT rule 10 action accept
+set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 10 destination port 1514,1515
+set firewall name LAN-to-MGMT rule 10 protocol tcp
+set firewall name LAN-to-MGMT rule 20 action accept
+set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 20 destination port 443
+set firewall name LAN-to-MGMT rule 20 protocol tcp
+set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
+```
+
+#### MGMT-to-LAN
+
+Create a MGMT-TO-LAN firewall that:
+Allows MGMT to initiate any connection to the LAN
+Allows MGMT to initiate any connection to the DMZ
+Allows established traffic back again
+
+```sh
+set firewall name MGMT-to-LAN default-action drop
+set firewall name MGMT-to-LAN enable-default-log
+set firewall name MGMT-to-LAN rule 1 action accept
+set firewall name MGMT-to-LAN rule 1 state established enable
+set firewall name MGMT-to-LAN rule 10 action accept
+set firewall name MGMT-to-LAN rule 10 destination address 172.16.150.0/24
+set firewall name MGMT-to-LAN rule 20 action accept
+set firewall name MGMT-to-LAN rule 20 destination address 172.16.50.0/29
+set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
+commit
+save
+sudo reboot
+```
+
+#### Check that it worked
+
+1. wget to web01
+
+2. ping to mgmt01
+
+3. ping outside will fail because you didn't explicitly allow MGMT to go anywhere but LAN and DMZ.
+
+
+
+
+
 
 
 
