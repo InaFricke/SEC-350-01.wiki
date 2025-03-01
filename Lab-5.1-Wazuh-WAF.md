@@ -57,9 +57,9 @@ sudo apt install curl -y
 
 ![{E1B0E02D-F2EE-4E32-9ECD-AA550FD3AABF}](https://github.com/user-attachments/assets/e26ca186-ff53-42d0-bee1-68555854e36d)
 
-3. On web01 `vi /var/www/html/index.html`
+3. On web01 `vi /var/www/html/index.php`
 
-![{847FFD3C-3526-42F8-AE73-6B0F83C9DCDB}](https://github.com/user-attachments/assets/f00d6f33-bd25-40c4-b2d2-9986a32d5f9d)
+![image](https://github.com/user-attachments/assets/f75c5d3f-5137-453d-ac27-95b48bb90683)
 
 4. `cd /var/www/html`
 
@@ -71,5 +71,33 @@ sudo apt install curl -y
 
 Deliverable 2.  Provide a screenshot showing that you can get to web01 from rw01.  Make sure you show your are on rw01 (hostname).  Depending on the default rules, modsecurity may not allow you to browse by IP.  If this happens, figure out how to allow IP's in urls.
 
-![{AA44CB60-F3E0-465E-B655-99D05C84C620}](https://github.com/user-attachments/assets/41dd3257-6cd5-4ea7-84a1-2b75a10fc41e)
+![image](https://github.com/user-attachments/assets/c759fd68-f1b8-4349-baf4-d20a7c0c2fa0)
+
+Something broke, I reset all my vms and tried again the `sudo systemctl restart NetworkManager` fixed my DNS issues. rw01 could not ping google.com
+
+Deliverable 3.  Use the php webshell to execute a command like ifconfig, hostname or whoami.  Provide a screenshot showing remote code execution like the one below.  You may need to be explicit about the path of the program you wish to run
+
+1. On rw01 enter `/sbin/ifconfig ` and press the execute button
+
+![image](https://github.com/user-attachments/assets/e2582151-091d-4de4-b53f-7b125368174a)
+
+Deliverable 4. provide a screenshot that shows what happens when you attempt to run the following command within your webshell.
+
+1. On rw01 enter ` cat /etc/passwd`
+
+
+Deliverable 5.  Find the error or warning associated with Deliverable 4 in the apache error_log.  Provide a screenshot.
+
+1. On web01 enter `cd /etc/httpd/logs` then `cat error_log | grep ModSecurity`
+
+<img width="551" alt="image" src="https://github.com/user-attachments/assets/4e50b5fe-c722-4a27-b5f4-36e10f8cf4b4" />
+
+
+Deliverable 6.  Find the same alert in wazuh, provide a screenshot similar to the one below.  You will see two types of events. 404 events directly from the apache logs but you should see some modsecurity events as well.
+
+
+
+
+
+
 
