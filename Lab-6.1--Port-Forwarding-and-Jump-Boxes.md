@@ -1,8 +1,6 @@
 # Lab 6.1  Port Forwarding and Jump Boxes
 
-1. Remove your static route from rw01
-
-``
+1. Remove your static route from rw01 `sudo ip route del 172.16.50.0/29 via 10.0.17.133 dev ens160`
 
 ![{7D09EDE3-1580-4E6B-A045-11B8478DCD2D}](https://github.com/user-attachments/assets/770bf767-7d9e-4671-a5e6-7069263566a3)
 
@@ -30,7 +28,7 @@
 7. 
 ![{A8FCCF14-9F08-41DB-B4F8-8EC8D4D0C640}](https://github.com/user-attachments/assets/1f2cea5e-dd3a-41cd-a39f-4189b106d5e5)
 
-## Firewalls and SSH
+# Firewalls and SSH
 
 1. 
 ![{CE8DCA05-D50F-47AA-B767-E34DB696BA72}](https://github.com/user-attachments/assets/766cc77c-642e-4b97-b54a-4146d5e3d19c)
@@ -41,4 +39,7 @@
 
 ![{C6D15FFE-EDBF-45E6-992C-7C9D1491A472}](https://github.com/user-attachments/assets/4cd3ed74-0922-43ca-9c10-7f660e19dc59)
 
+![{17057526-FA8B-4CFB-BBF9-B7224C8EA7EB}](https://github.com/user-attachments/assets/f51e1b0d-57ac-404c-bc94-126dcb82695c)
+
+# Key Generation on rw01
 
