@@ -5,3 +5,29 @@
 
 2. 
 ![{CE3AD8BE-670C-4FE7-8876-21EB1E811866}](https://github.com/user-attachments/assets/54537188-ec46-4dc6-bdc0-d3be03e2bab5)
+
+3. 
+![{BF5D135D-E12B-4DBA-A29A-BB0E83BB64B4}](https://github.com/user-attachments/assets/4bb46c7a-fc77-4f7d-b769-db8042e88d86)
+
+
+![{6283DF0D-EFDA-4186-8D5C-8B44E38E8D9C}](https://github.com/user-attachments/assets/66687da2-dfe8-4218-acb0-aa9b53d82ef4)
+
+
+![{3C3C9D33-D6B6-4059-947E-28E77470FC18}](https://github.com/user-attachments/assets/2aeef3aa-4345-40f4-868e-04d45b8ddc1e)
+
+4. 
+![{C5C2BC10-82AF-498E-AC9B-F077ABCCC838}](https://github.com/user-attachments/assets/b245e126-6f80-48dc-969a-c5791273ed4f)
+
+
+5. 
+![{EDC2D57C-FA22-4A3E-BA84-A93D3768C131}](https://github.com/user-attachments/assets/39896697-3b2e-41fc-84b4-be0aa975bcdd)
+
+6. Restart
+
+7. 
+![{A8FCCF14-9F08-41DB-B4F8-8EC8D4D0C640}](https://github.com/user-attachments/assets/1f2cea5e-dd3a-41cd-a39f-4189b106d5e5)
+
+## Firewalls and SSH
+
+1.
+
