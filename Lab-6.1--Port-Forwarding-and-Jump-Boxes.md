@@ -1,6 +1,9 @@
 # Lab 6.1  Port Forwarding and Jump Boxes
 
-1. 
+1. Remove your static route from rw01
+
+``
+
 ![{7D09EDE3-1580-4E6B-A045-11B8478DCD2D}](https://github.com/user-attachments/assets/770bf767-7d9e-4671-a5e6-7069263566a3)
 
 2. 
@@ -29,5 +32,13 @@
 
 ## Firewalls and SSH
 
-1.
+1. 
+![{CE8DCA05-D50F-47AA-B767-E34DB696BA72}](https://github.com/user-attachments/assets/766cc77c-642e-4b97-b54a-4146d5e3d19c)
+
+
+2. 
+![{3AB29FAB-6CF6-4B85-9138-26916560EC1E}](https://github.com/user-attachments/assets/e85a931b-d7e8-44ac-9cd7-ae35dafbc6f6)
+
+![{C6D15FFE-EDBF-45E6-992C-7C9D1491A472}](https://github.com/user-attachments/assets/4cd3ed74-0922-43ca-9c10-7f660e19dc59)
+
 
