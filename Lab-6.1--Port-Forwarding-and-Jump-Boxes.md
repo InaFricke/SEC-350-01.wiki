@@ -57,7 +57,10 @@ cd /home/ina/keys
 ls
 ```
 
-3. 
+3. On Jump
+`scp ina@10.0.17.33:/home/ina/keys/JumpKey.pub /home`
+
+Error Jump cannot connect to anything
 
 
 
