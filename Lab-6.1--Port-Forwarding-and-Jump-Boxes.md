@@ -42,6 +42,36 @@
 ![{17057526-FA8B-4CFB-BBF9-B7224C8EA7EB}](https://github.com/user-attachments/assets/f51e1b0d-57ac-404c-bc94-126dcb82695c)
 
 # Key Generation on rw01
+1. `sudo ssh-keygen -t ed25519`
+
+save to `/root/.ssh/JumpKey`
+
+2.
+ ```sh
+cd /root/.ssh
+ls
+mkdir /home/ina/keys
+mv JumpKey /home/ina/keys
+mv JumpKey.pub /home/ina/keys
+cd /home/ina/keys
+ls
+```
+
+3. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Key: SHA256:AhFm5QGgv9atuJFWF+3lVOpg3MauNVeNfUOz+8t2fXs 
 
