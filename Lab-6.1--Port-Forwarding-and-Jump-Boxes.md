@@ -105,6 +105,16 @@ set nat destination rule 100 translation address '172.16.50.4'
 
 6 - Restart Network Services
 
+7 - Failed so I tried adding
+
+```sh
+set firewall name WAN-to-DMZ rule 202 action 'accept'
+set firewall name WAN-to-DMZ rule 202 protocol 'icmp'
+set firewall name WAN-to-DMZ rule 202 source address 172.16.50.4
+set firewall name WAN-to-DMZ rule 202 destination address 10.0.17.33
+```
+8 - 
+
 7 - Try SSH Again
 ssh -i /home/syed/Desktop/syed_jump_key [syed@172.16.50.4]
 
