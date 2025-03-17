@@ -60,8 +60,55 @@ ls
 3. On Jump
 `scp ina@10.0.17.33:/home/ina/keys/JumpKey.pub /home`
 
-Error Jump cannot connect to anything
+Error rw01 cannot connect to anything on DMZ
 
+### Trouble shooting
+
+1 - Check Network Connectivity on RW01
+Network Assignment
+rw01 → [10.0.17.33/24]
+jump-ina → [172.16.50.4/29]
+
+2 - Test Basic Network Connectivity
+rw01 to jump FAILED
+
+3 - Check Firewall Rules on fw01
+show firewall name WAN-to-DMZ
+
+```sh
+set firewall name WAN-to-DMZ rule 200 action 'accept'
+set firewall name WAN-to-DMZ rule 200 protocol 'tcp'
+set firewall name WAN-to-DMZ rule 200 destination port '22'
+set firewall name WAN-to-DMZ rule 200 source address '10.0.17.33'
+set firewall name WAN-to-DMZ rule 200 destination address '172.16.50.4'
+```
+
+4 - Allow ICMP
+```sh
+set firewall name WAN-to-DMZ rule 201 action 'accept'
+set firewall name WAN-to-DMZ rule 201 protocol 'icmp'
+set firewall name WAN-to-DMZ rule 201 source address '10.0.17.33'
+set firewall name WAN-to-DMZ rule 201 destination address '172.16.50.4'
+```
+
+5 - Verify NAT Rules
+
+```sh
+show nat destination
+set nat destination rule 100 description 'Redirect SSH to jump-syed'
+set nat destination rule 100 destination address '10.0.17.133'  # Firewall's WAN IP
+set nat destination rule 100 destination port '22'
+set nat destination rule 100 inbound-interface 'eth0'
+set nat destination rule 100 protocol 'tcp'
+set nat destination rule 100 translation address '172.16.50.4'
+```
+
+6 - Restart Network Services
+
+7 - Try SSH Again
+ssh -i /home/syed/Desktop/syed_jump_key [syed@172.16.50.4]
+
+`scp ina@10.0.17.33:/home/ina/keys/JumpKey.pub /home`
 
 
 
