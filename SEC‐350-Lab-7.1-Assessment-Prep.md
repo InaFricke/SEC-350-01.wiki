@@ -25,8 +25,12 @@ Test:
 
 ## Key Pair for Passwordless Login (Windows to Linux)
 
-On Windows
+On Windows open powershell
+
 
 ```sh
+ssh-keygen -t rsa -b 2048
+cat C:\Users\ina\.ssh\id_rsa.pub
+scp C:\Users\ina\.ssh\id_rsa.pub ina@172.16.50.4:/home/ina/.ssh/authorized_keys
 
 ```
