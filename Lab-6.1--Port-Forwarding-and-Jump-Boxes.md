@@ -122,7 +122,8 @@ ssh -i /home/syed/Desktop/syed_jump_key [syed@172.16.50.4]
 
 
 
-
+![image](https://github.com/user-attachments/assets/20f99447-25c7-44a3-9a9f-e08b2916bc54)
+THIS WAS THE ISSUE!!!!
 
 
 
