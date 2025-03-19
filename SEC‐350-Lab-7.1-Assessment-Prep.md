@@ -1,4 +1,4 @@
-### Nginx Webserver
+## Nginx Webserver
 
 ```sh
 sudo apt update
@@ -22,3 +22,11 @@ Test:
 `curl http//172.16.50.4`
 
 ![image](https://github.com/user-attachments/assets/c39a58d3-6338-48b0-a387-bc7238ca5f5d)
+
+## Key Pair for Passwordless Login (Windows to Linux)
+
+On Windows
+
+```sh
+
+```
