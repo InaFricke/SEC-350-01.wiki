@@ -27,10 +27,17 @@ Test:
 
 On Windows open powershell
 
-
 ```sh
 ssh-keygen -t rsa -b 2048
 cat C:\Users\ina\.ssh\id_rsa.pub
 scp C:\Users\ina\.ssh\id_rsa.pub ina@172.16.50.4:/home/ina/.ssh/authorized_keys
-
 ```
+
+On Linux 
+
+```sh
+cd ~/.ssh
+cat authorized_keys
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
