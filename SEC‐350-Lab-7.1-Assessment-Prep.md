@@ -1,5 +1,5 @@
 ## Firewall Config
-show configuration commands | grep -v "syslogglobal"\|:ntp\|:login\|:console\|:config\|:hw-id\|:loopback\|:contrack
+show configuration commands | grep -v "syslogglobal"\|:ntp\|:login\|:console\|:config\|:hw-id\|:loopback\|:contrack | more
 #### fw01
 ```sh
 ### Base Config  
