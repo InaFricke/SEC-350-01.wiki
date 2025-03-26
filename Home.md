@@ -12,3 +12,7 @@
 [[Lab 4.1 Network Firewalls]]
 
 [[Lab 5.1 Wazuh WAF]]
+
+[[Lab 6.1 Port Forwarding and Jump Boxes ]]
+
+[[ SEC‐350 Lab 7.1 Assessment Prep ]]
