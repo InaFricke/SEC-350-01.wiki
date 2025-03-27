@@ -57,6 +57,7 @@ set firewall name WAN-to-DMZ rule 20 description 'SSH from WAN to JUMP'
 set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.4'
 set firewall name WAN-to-DMZ rule 20 destination port '22'
 set firewall name WAN-to-DMZ rule 20 protocol 'tcp'
+set firewall name WAN-to-DMZ rule 20 source address '10.0.17.33'
 set firewall name WAN-to-LAN default-action 'drop'
 set firewall name WAN-to-LAN enable-default-log
 set firewall name WAN-to-LAN rule 10 action 'accept'
