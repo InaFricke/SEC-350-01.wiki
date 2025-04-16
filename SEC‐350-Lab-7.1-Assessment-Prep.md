@@ -1,3 +1,6 @@
+
+![{6198CC27-229D-4EFA-811D-E3D961A2F4A4}](https://github.com/user-attachments/assets/59c5bab5-949b-41a0-a71f-3cf4f3489dd6)
+
 ## Firewall Config
 show configuration commands | grep -v "syslogglobal"\|:ntp\|:login\|:console\|:config\|:hw-id\|:loopback\|:contrack | more
 #### fw01
